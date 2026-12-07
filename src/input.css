@@ -1,0 +1,448 @@
+@import "tailwindcss";
+
+/* Where Tailwind looks for class names */
+@source "../index.html";
+@source "../js";
+
+/* `dark:` variant follows the .dark class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Colors: point at the runtime CSS variables so dark/light switching works */
+  --color-surface-tint: rgb(var(--surface-tint));
+  --color-error: rgb(var(--error));
+  --color-on-secondary-fixed: rgb(var(--on-secondary-fixed));
+  --color-primary-fixed: rgb(var(--primary-fixed));
+  --color-on-tertiary-fixed: rgb(var(--on-tertiary-fixed));
+  --color-error-container: rgb(var(--error-container));
+  --color-on-primary-fixed: rgb(var(--on-primary-fixed));
+  --color-surface-container-low: rgb(var(--surface-container-low));
+  --color-surface: rgb(var(--surface));
+  --color-on-tertiary-fixed-variant: rgb(var(--on-tertiary-fixed-variant));
+  --color-secondary: rgb(var(--secondary));
+  --color-on-secondary-container: rgb(var(--on-secondary-container));
+  --color-secondary-fixed: rgb(var(--secondary-fixed));
+  --color-primary-container: rgb(var(--primary-container));
+  --color-on-secondary: rgb(var(--on-secondary));
+  --color-on-surface: rgb(var(--on-surface));
+  --color-secondary-container: rgb(var(--secondary-container));
+  --color-tertiary: rgb(var(--tertiary));
+  --color-on-primary: rgb(var(--on-primary));
+  --color-primary-fixed-dim: rgb(var(--primary-fixed-dim));
+  --color-surface-container-high: rgb(var(--surface-container-high));
+  --color-surface-bright: rgb(var(--surface-bright));
+  --color-surface-container-lowest: rgb(var(--surface-container-lowest));
+  --color-on-secondary-fixed-variant: rgb(var(--on-secondary-fixed-variant));
+  --color-tertiary-fixed-dim: rgb(var(--tertiary-fixed-dim));
+  --color-tertiary-container: rgb(var(--tertiary-container));
+  --color-on-error-container: rgb(var(--on-error-container));
+  --color-inverse-surface: rgb(var(--inverse-surface));
+  --color-on-tertiary-container: rgb(var(--on-tertiary-container));
+  --color-outline-variant: rgb(var(--outline-variant));
+  --color-inverse-on-surface: rgb(var(--inverse-on-surface));
+  --color-surface-dim: rgb(var(--surface-dim));
+  --color-tertiary-fixed: rgb(var(--tertiary-fixed));
+  --color-outline: rgb(var(--outline));
+  --color-secondary-fixed-dim: rgb(var(--secondary-fixed-dim));
+  --color-on-tertiary: rgb(var(--on-tertiary));
+  --color-on-surface-variant: rgb(var(--on-surface-variant));
+  --color-on-primary-fixed-variant: rgb(var(--on-primary-fixed-variant));
+  --color-on-primary-container: rgb(var(--on-primary-container));
+  --color-on-background: rgb(var(--on-background));
+  --color-surface-variant: rgb(var(--surface-variant));
+  --color-surface-container-highest: rgb(var(--surface-container-highest));
+  --color-on-error: rgb(var(--on-error));
+  --color-surface-container: rgb(var(--surface-container));
+  --color-primary: rgb(var(--primary));
+  --color-background: rgb(var(--background));
+  --color-inverse-primary: rgb(var(--inverse-primary));
+
+  /* Radius (this design system is intentionally sharp-cornered) */
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+
+  /* Spacing tokens: usable as p-space-md, gap-gutter, px-margin, ... */
+  --spacing-gutter: 1.5rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-gutter-mobile: 1rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-xl: 2.5rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-margin-mobile: 1.25rem;
+  --spacing-margin: 3rem;
+
+  /* Font families */
+  --font-display-xl: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-headline-md: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body-md: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-code-md:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-headline-lg: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-label-sm:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-headline-lg-mobile: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-headline-sm: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display-xl-mobile: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body-lg: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body-sm: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: size + line-height + letter-spacing + weight */
+  --text-display-xl: 56px;
+  --text-display-xl--line-height: 64px;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 700;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: -0.005em;
+  --text-body-md--font-weight: 400;
+  --text-code-md: 14px;
+  --text-code-md--line-height: 20px;
+  --text-code-md--letter-spacing: -0.02em;
+  --text-code-md--font-weight: 500;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 600;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.06em;
+  --text-label-sm--font-weight: 600;
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.015em;
+  --text-headline-lg-mobile--font-weight: 600;
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: 0em;
+  --text-headline-sm--font-weight: 600;
+  --text-display-xl-mobile: 38px;
+  --text-display-xl-mobile--line-height: 44px;
+  --text-display-xl-mobile--letter-spacing: -0.025em;
+  --text-display-xl-mobile--font-weight: 700;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: -0.01em;
+  --text-body-lg--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0em;
+  --text-body-sm--font-weight: 400;
+}
+
+/* ==========================================================
+   Theme tokens (RGB triplets so Tailwind can apply alpha)
+   ========================================================== */
+:root {
+  --surface-tint: 78 222 163;
+  --error: 255 180 171;
+  --on-secondary-fixed: 0 31 38;
+  --primary-fixed: 111 251 190;
+  --on-tertiary-fixed: 0 30 44;
+  --error-container: 147 0 10;
+  --on-primary-fixed: 0 33 19;
+  --surface-container-low: 25 27 35;
+  --surface: 16 19 26;
+  --on-tertiary-fixed-variant: 0 76 105;
+  --secondary: 76 215 246;
+  --on-secondary-container: 0 66 78;
+  --secondary-fixed: 172 237 255;
+  --primary-container: 16 185 129;
+  --on-secondary: 0 54 64;
+  --on-surface: 225 226 236;
+  --secondary-container: 3 181 211;
+  --tertiary: 123 208 255;
+  --on-primary: 0 56 36;
+  --primary-fixed-dim: 78 222 163;
+  --surface-container-high: 39 42 50;
+  --surface-bright: 54 57 65;
+  --surface-container-lowest: 11 14 21;
+  --on-secondary-fixed-variant: 0 78 92;
+  --tertiary-fixed-dim: 123 208 255;
+  --tertiary-container: 25 174 232;
+  --on-error-container: 255 218 214;
+  --inverse-surface: 225 226 236;
+  --on-tertiary-container: 0 62 85;
+  --outline-variant: 60 74 66;
+  --inverse-on-surface: 45 48 56;
+  --surface-dim: 16 19 26;
+  --tertiary-fixed: 196 231 255;
+  --outline: 160 173 164;
+  --secondary-fixed-dim: 76 215 246;
+  --on-tertiary: 0 53 74;
+  --on-surface-variant: 187 202 191;
+  --on-primary-fixed-variant: 0 82 54;
+  --on-primary-container: 0 66 43;
+  --on-background: 225 226 236;
+  --surface-variant: 50 53 61;
+  --surface-container-highest: 50 53 61;
+  --on-error: 105 0 5;
+  --surface-container: 29 31 39;
+  --primary: 78 222 163;
+  --background: 16 19 26;
+  --inverse-primary: 0 108 73;
+  color-scheme: dark;
+}
+
+html:not(.dark) {
+  --surface-tint: 0 135 92;
+  --error: 186 26 26;
+  --on-secondary-fixed: 0 31 38;
+  --primary-fixed: 0 108 73;
+  --on-tertiary-fixed: 0 30 44;
+  --error-container: 255 218 214;
+  --on-primary-fixed: 0 33 19;
+  --surface-container-low: 244 247 249;
+  --surface: 255 255 255;
+  --on-tertiary-fixed-variant: 0 76 105;
+  --secondary: 0 137 163;
+  --on-secondary-container: 0 66 78;
+  --secondary-fixed: 0 82 100;
+  --primary-container: 0 137 92;
+  --on-secondary: 0 54 64;
+  --secondary-container: 145 225 239;
+  --tertiary: 0 112 163;
+  --on-primary: 255 255 255;
+  --primary-fixed-dim: 0 135 92;
+  --surface-container-high: 229 234 238;
+  --surface-bright: 255 255 255;
+  --surface-container-lowest: 255 255 255;
+  --on-secondary-fixed-variant: 0 78 92;
+  --tertiary-fixed-dim: 0 112 163;
+  --tertiary-container: 194 238 250;
+  --on-error-container: 147 0 10;
+  --inverse-surface: 42 45 51;
+  --on-tertiary-container: 0 62 85;
+  --outline-variant: 203 213 225;
+  --inverse-on-surface: 242 243 247;
+  --surface-dim: 220 223 226;
+  --tertiary-fixed: 0 91 131;
+  --outline: 100 116 139;
+  --secondary-fixed-dim: 0 137 163;
+  --on-tertiary: 255 255 255;
+  --on-surface-variant: 71 85 105;
+  --on-primary-fixed-variant: 0 82 54;
+  --on-primary-container: 255 255 255;
+  --on-background: 20 29 36;
+  --surface-variant: 226 232 238;
+  --surface-container-highest: 220 226 231;
+  --on-error: 255 255 255;
+  --surface-container: 238 242 245;
+  --primary: 0 137 92;
+  --background: 248 250 252;
+  --inverse-primary: 78 222 163;
+  --on-surface: 20 29 36;
+  color-scheme: light;
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+/* Hide scrollbars visually (kept scrollable) */
+html {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Light mode: decorative glyphs need a softer tone than borders */
+html:not(.dark) .text-outline-variant {
+  color: rgb(148 163 184);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================
+   Accessibility: visible keyboard focus
+   ========================================================== */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 2px;
+}
+
+#contact-form :is(input, select, textarea):focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   Components driven by JS state
+   ========================================================== */
+
+/* Active section link in the desktop nav (set via aria-current) */
+html .nav-link[aria-current="page"] {
+  background-color: rgb(var(--surface-container));
+  color: rgb(var(--primary));
+}
+
+/* Skills filter */
+html .skill-filter-btn[aria-pressed="true"] {
+  background-color: rgb(var(--surface-container-highest));
+  color: rgb(var(--primary));
+}
+
+.skill-card[hidden] {
+  display: none;
+}
+
+/* Radius from the original design system. Kept outside Tailwind's layers so it
+   overrides the built-in `rounded` / `rounded-full` utilities. */
+.rounded {
+  border-radius: 0.125rem;
+}
+.rounded-full {
+  border-radius: 0.75rem;
+}
+
+/* Tailwind v4 no longer shows a pointer cursor on buttons by default */
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgb(var(--outline));
+}
+
+/* ==========================================================
+   Inline SVG icons (one sprite, no icon font)
+   ========================================================== */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.125em;
+}
+
+/* Decorative glyph on the project cards */
+.project-icon {
+  width: 120px;
+  height: 120px;
+}
+
+/* Plain skill tags: no bars, no percentages */
+.skill-chip {
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.25rem;
+  background-color: rgb(var(--surface-container-low));
+  border: 1px solid rgb(var(--outline-variant) / 0.45);
+  color: rgb(var(--on-surface));
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.01em;
+}
+
+/* Header avatar (links to About). Placeholder initials show if the photo is missing. */
+.avatar {
+  display: grid;
+  place-items: center;
+  background-color: rgb(var(--primary-container));
+  color: rgb(var(--on-primary-container));
+}
+
+.avatar img {
+  grid-area: 1 / 1;
+}
+
+.avatar-fallback {
+  grid-area: 1 / 1;
+  display: none;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.avatar.is-missing img {
+  display: none;
+}
+
+.avatar.is-missing .avatar-fallback {
+  display: block;
+}
+
+/* About portrait: large, 4:5, placeholder initials if the photo is missing */
+.portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: rgb(var(--surface-container-high));
+}
+
+.portrait-img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portrait-fallback {
+  grid-area: 1 / 1;
+  display: none;
+  place-items: center;
+  width: 168px;
+  height: 168px;
+  border-radius: 9999px;
+  background-color: rgb(var(--surface-container-highest));
+  color: rgb(var(--on-surface-variant));
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.portrait.is-missing .portrait-img {
+  display: none;
+}
+
+.portrait.is-missing .portrait-fallback {
+  display: grid;
+}

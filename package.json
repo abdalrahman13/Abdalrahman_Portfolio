@@ -1,0 +1,14 @@
+{
+  "name": "abd-alrahman-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Abd Alrahman Reda",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/style.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/style.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}
